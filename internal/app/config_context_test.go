@@ -1,6 +1,7 @@
 package app
 
 import (
+	"github.com/angelmsger/agent-cli-kit/credstore"
 	"io"
 	"os"
 	"reflect"
@@ -9,7 +10,6 @@ import (
 
 	"github.com/angelmsger/prometheus-cli/internal/config"
 	cerrors "github.com/angelmsger/prometheus-cli/pkg/errors"
-	"github.com/zalando/go-keyring"
 )
 
 // isolateConfigCommands keeps the command tree away from the developer's
@@ -17,7 +17,7 @@ import (
 // config directory.
 func isolateConfigCommands(t *testing.T) string {
 	t.Helper()
-	keyring.MockInit()
+	credstore.MockInit()
 	for _, name := range []string{
 		"PROMETHEUS_URL", "PROMETHEUS_AUTH_SCHEME", "PROMETHEUS_CREDENTIAL_URL", "PROMETHEUS_USER",
 		"PROMETHEUS_TENANT", "PROMETHEUS_FORMAT", "PROMETHEUS_PASSWORD", "PROMETHEUS_TOKEN",

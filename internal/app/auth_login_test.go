@@ -3,6 +3,7 @@ package app
 import (
 	"encoding/json"
 	"errors"
+	"github.com/angelmsger/agent-cli-kit/credstore"
 	"net/http"
 	"net/http/httptest"
 	"os"
@@ -15,7 +16,6 @@ import (
 	"github.com/angelmsger/prometheus-cli/internal/auth"
 	"github.com/angelmsger/prometheus-cli/internal/config"
 	cerrors "github.com/angelmsger/prometheus-cli/pkg/errors"
-	"github.com/zalando/go-keyring"
 )
 
 func loginStateForTest(t *testing.T) (*appState, config.Config, auth.Credential) {
@@ -26,7 +26,7 @@ func loginStateForTest(t *testing.T) (*appState, config.Config, auth.Credential)
 }
 
 func TestPersonalLoginSurvivesFreshConfigLoad(t *testing.T) {
-	keyring.MockInit()
+	credstore.MockInit()
 	s, cfg, cred := loginStateForTest(t)
 	services := s.loginServices()
 	services.Verify = func(config.Config, auth.Credential) error { return nil }
@@ -169,7 +169,7 @@ func TestVerifyLoginRejectsNonPrometheusResponses(t *testing.T) {
 }
 
 func TestEquivalentURLLoginKeepsCredentialKeyAfterReload(t *testing.T) {
-	keyring.MockInit()
+	credstore.MockInit()
 	s, cfg, cred := loginStateForTest(t)
 	before := config.NamedContext{Name: "team", BaseURL: cfg.BaseURL, Auth: config.AuthConfig{Scheme: "basic"}}
 	if err := config.WriteFile(s.cfgDir, config.File{CurrentContext: "team", Contexts: []config.NamedContext{before}}); err != nil {
@@ -234,7 +234,7 @@ func TestLoginStorageFailurePreservesPartialOutcomeAndHostRecovery(t *testing.T)
 }
 
 func TestLogoutCommandReportsIncompleteRemovalAndKeepsServiceGuard(t *testing.T) {
-	keyring.MockInit()
+	credstore.MockInit()
 	s, _, _ := loginStateForTest(t)
 	path := filepath.Join(s.cfgDir, "credentials")
 	broken := []byte("not-json-sentinel-secret")

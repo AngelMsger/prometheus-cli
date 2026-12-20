@@ -6,6 +6,12 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+## [0.6.2] - 2026-12-20
+
+### Fixed
+
+- Upgrade `agent-cli-kit` to `v0.10.0` so Linux and Unix sessions without a Freedesktop Secret Service or initialized `login`/`default` collection (such as WSL, containers, CI runners, and headless servers) automatically fall back to the `0600` credentials file on `auth login`, `auth status`, `doctor`, and `auth logout` instead of failing with `CREDENTIAL_SAVE_FAILED` / `CREDENTIAL_STORE_INACCESSIBLE`. Locked existing keychains and sandbox-blocked session buses continue to fail closed.
+
 ## [0.6.1] - 2026-11-29
 
 - Pin agent-cli-kit v0.9.1. A standalone checkout can locate the shared CLI contract in the pinned module and the workspace rules in a sibling hub.
@@ -319,7 +325,8 @@ sibling `openobserve-cli` / `jenkins-cli` / `confluence-cli` / `bitbucket-cli` /
 - Base URLs ending in `/api/v1` are trimmed back to the server root at both the
   client and the persistence boundary.
 
-[Unreleased]: https://github.com/AngelMsger/prometheus-cli/compare/v0.6.1...HEAD
+[Unreleased]: https://github.com/AngelMsger/prometheus-cli/compare/v0.6.2...HEAD
+[0.6.2]: https://github.com/AngelMsger/prometheus-cli/compare/v0.6.1...v0.6.2
 [0.6.1]: https://github.com/AngelMsger/prometheus-cli/compare/v0.6.0...v0.6.1
 [0.6.0]: https://github.com/AngelMsger/prometheus-cli/compare/v0.5.0...v0.6.0
 [0.5.0]: https://github.com/AngelMsger/prometheus-cli/compare/v0.4.1...v0.5.0
