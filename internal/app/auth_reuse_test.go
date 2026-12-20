@@ -17,7 +17,6 @@ import (
 	"github.com/angelmsger/prometheus-cli/internal/config"
 	cerrors "github.com/angelmsger/prometheus-cli/pkg/errors"
 	"github.com/spf13/cobra"
-	"github.com/zalando/go-keyring"
 )
 
 // The decision itself is agent-cli-kit/reuse's and tested there. These tests
@@ -507,7 +506,7 @@ func TestAuthReuseNoneIsNeitherDestinationNorSource(t *testing.T) {
 // The command resolves through the native store and verifies through the
 // native client, sending the destination's tenant with the reused credential.
 func TestAuthReuseCommandVerifiesNativeStoredCredential(t *testing.T) {
-	keyring.MockInit()
+	credstore.MockInit()
 	requests := 0
 	server := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		requests++
@@ -546,7 +545,7 @@ func TestAuthReuseCommandVerifiesNativeStoredCredential(t *testing.T) {
 }
 
 func TestAuthReusePreservesLegacyStoreKeyUnderEquivalentOverride(t *testing.T) {
-	keyring.MockInit()
+	credstore.MockInit()
 	legacy := "https://SERVICE.example.test:443/deploy/"
 	s, _, services := reuseFixture(t,
 		config.NamedContext{Name: "personal", BaseURL: legacy, Auth: config.AuthConfig{Scheme: "basic", Username: "existing-user"}},
@@ -590,7 +589,7 @@ func TestAuthReusePreservesLegacyStoreKeyUnderEquivalentOverride(t *testing.T) {
 }
 
 func TestAuthReusePreservesWorkingTokenWithoutUsername(t *testing.T) {
-	keyring.MockInit()
+	credstore.MockInit()
 	legacy := "https://SERVICE.example.test:443/deploy/"
 	s, _, services := reuseFixture(t,
 		config.NamedContext{Name: "personal", BaseURL: legacy, Auth: config.AuthConfig{Scheme: "bearer", Username: "existing-user"}},

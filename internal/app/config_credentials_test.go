@@ -2,6 +2,7 @@ package app
 
 import (
 	"errors"
+	"github.com/angelmsger/agent-cli-kit/credstore"
 	"net/http"
 	"net/http/httptest"
 	"os"
@@ -12,7 +13,6 @@ import (
 
 	"github.com/angelmsger/prometheus-cli/internal/auth"
 	"github.com/angelmsger/prometheus-cli/internal/config"
-	"github.com/zalando/go-keyring"
 )
 
 // A stored secret is keyed by the server's host, path and scheme, so every
@@ -111,7 +111,7 @@ func TestConfigInitKeepsTheCredentialWhenOnlyTheURLSpellingChanges(t *testing.T)
 		"upper-case scheme": "HTTP" + strings.TrimPrefix(server.URL, "http"),
 	} {
 		t.Run(name, func(t *testing.T) {
-			keyring.MockInit()
+			credstore.MockInit()
 			if auth.AccountKey(prior, auth.SchemeBearer) != auth.AccountKey(server.URL, auth.SchemeBearer) {
 				t.Fatalf("fixture %q is not another spelling of %q", prior, server.URL)
 			}
@@ -141,7 +141,7 @@ func TestConfigInitKeepsTheCredentialWhenOnlyTheURLSpellingChanges(t *testing.T)
 // Moving one context to another server must not take the old server's secret
 // away from a second context that still resolves it.
 func TestConfigInitKeepsACredentialAnotherContextStillUses(t *testing.T) {
-	keyring.MockInit()
+	credstore.MockInit()
 	server := gatewayForTest(t, "new-token")
 	const shared = "https://shared.example.test/prom"
 	cfgDir := t.TempDir()
